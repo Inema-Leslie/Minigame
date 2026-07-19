@@ -109,34 +109,29 @@ Two algorithms drive real gameplay decisions rather than simple control flow.
 **Complexity:** `List<T>.Sort()` runs in O(n log n) for n scores. Since the list only grows by one entry per round, this stays cheap for any realistic session length, even though re-sorting the whole list each time is less efficient than inserting into an already-sorted position.
 
 **How the two connect:** energy depletion is what actually triggers the sort — `EnergySystem` calls `GameManager.EndRound()` the moment energy reaches zero, so the two algorithms are linked through one real gameplay sequence rather than being separate demos.
+How to Run
 
----
 
-## Project Structure
+Clone the repo
 
-```
-Assets/
-  Scripts/
-    Character.cs
-    Player.cs
-    Wasp.cs
-    Bug.cs
-    EnergySystem.cs
-    GameManager.cs
-    GameEvents.cs
-    UIManager.cs
-    IDamageable.cs
-    ICollectible.cs
-    IMovementStrategy.cs
-    GroundMoveStrategy.cs
-    BouncyMoveStrategy.cs
-    CameraFollow.cs
-  Sprites/
-  Scenes/
-```
 
----
+bash   git clone https://github.com/Inema-Leslie/Minigame.git
 
-## Author
 
-Ken — African Leadership University
+Open in Unity Hub
+
+Click Add → select the cloned project folder
+
+
+
+Open the scene
+
+In the Project window, go to Assets/Scenes/ and open the main scene (SampleScene)
+
+
+
+Press Play
+
+Use A/D or Left/Right arrow keys to move
+Press Space to jump
+Walk into bugs to collect them, avoid the snake, and watch your energy bar — when it runs out, the round ends automatically and your score is added to the leaderboard
